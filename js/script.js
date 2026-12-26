@@ -588,6 +588,29 @@ function restoreFilters() {
     });
 }
 
+// 14 лаба, задание 7: избранное хранится как массив ID проектов.
+let favorites = readJSON("favorites", []);
+if (!Array.isArray(favorites)) {
+    favorites = [];
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(function (item) {
+            return item !== id;
+        });
+    } else {
+        favorites.push(id);
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    updateProjects();
+
+    // После перерисовки возвращаем фокус на то же сердечко (удобно с клавиатуры).
+    const sameHeart = projectsList.querySelector('[data-favorite-id="' + id + '"]');
+    if (sameHeart) sameHeart.focus();
+}
+
 // 13 лаба, задания 3–4: поиск по названию, описанию и технологиям.
 function searchProjects(projectsToSearch, searchQuery = "") {
     const text = searchQuery.trim().toLowerCase();
@@ -650,6 +673,20 @@ function createProjectCard(project) {
 
     card.appendChild(image);
     card.appendChild(content);
+
+    // 14 лаба, задание 7: кнопка-сердечко
+    const isFavorite = favorites.includes(project.id);
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.classList.add("favorite-button");
+    heart.dataset.favoriteId = project.id;
+    heart.textContent = isFavorite ? "♥" : "♡";
+    heart.setAttribute("aria-pressed", String(isFavorite));
+    heart.setAttribute("aria-label", "Избранное: " + project.title);
+    heart.addEventListener("click", function () {
+        toggleFavorite(project.id);
+    });
+    card.appendChild(heart);
 
     return card;
 }
