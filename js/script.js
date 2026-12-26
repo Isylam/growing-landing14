@@ -1151,7 +1151,9 @@ const serviceSelect = document.querySelector("#service");
 const messageInput = document.querySelector("#message");
 const agreementInput = document.querySelector("#agreement");
 const messageCount = document.querySelector("#message-count");
-const formSuccess = document.querySelector("#form-success");
+const formStatus = document.querySelector("#form-status");
+const spinner = formStatus.querySelector(".spinner");
+const statusText = document.querySelector("#status-text");
 
 const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -1262,7 +1264,7 @@ const checks = [
 
 for (const [input, validate] of checks) {
     input.addEventListener("input", () => {
-        formSuccess.textContent = "";
+        hideStatus();
         if (input.classList.contains("invalid")) {
             validate();
         }
@@ -1283,10 +1285,22 @@ function clearFormState() {
 let sending = false;
 const sendBtn = document.querySelector("#send-btn");
 
-// Временная версия setState: в задании 14 заменяется полной (со спиннером).
+// 14 лаба, задание 14: состояния интерфейса loading / success / error.
 function setState(type, message = "") {
-    formSuccess.textContent = message;
+    formStatus.classList.remove("loading", "success", "error");
+    formStatus.classList.add(type);
+    formStatus.hidden = false;
+    spinner.hidden = type !== "loading";
+    statusText.textContent = message;
     sendBtn.disabled = type === "loading";
+}
+
+// Прячет статус, но не во время отправки.
+function hideStatus() {
+    if (sending) return;
+    formStatus.hidden = true;
+    formStatus.classList.remove("loading", "success", "error");
+    statusText.textContent = "";
 }
 
 contactForm.addEventListener("submit", async (event) => {
@@ -1300,7 +1314,7 @@ contactForm.addEventListener("submit", async (event) => {
     ];
 
     if (!results.every(Boolean)) {
-        formSuccess.textContent = "";
+        hideStatus();
         return;
     }
 
@@ -1329,7 +1343,7 @@ contactForm.addEventListener("submit", async (event) => {
 // Задание 14: связь карточек услуг с формой
 function orderService(serviceValue) {
     serviceSelect.value = serviceValue;
-    formSuccess.textContent = "";
+    hideStatus();
     if (serviceSelect.classList.contains("invalid")) {
         validateService();
     }
