@@ -1279,28 +1279,51 @@ function clearFormState() {
     messageCount.textContent = "0";
 }
 
-// Задания 7 и 13: отправка формы
-contactForm.addEventListener("submit", (event) => {
+// 14 лаба, задание 13: асинхронная отправка формы.
+let sending = false;
+const sendBtn = document.querySelector("#send-btn");
+
+// Временная версия setState: в задании 14 заменяется полной (со спиннером).
+function setState(type, message = "") {
+    formSuccess.textContent = message;
+    sendBtn.disabled = type === "loading";
+}
+
+contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
 
-    const data = Object.fromEntries(new FormData(contactForm));
-    console.log("Данные формы:", data);
+    // Все шесть проверок вызываются отдельно, чтобы все ошибки показались сразу.
+    const results = [
+        validateName(), validateEmail(), validatePhone(),
+        validateService(), validateMessage(), validateAgreement()
+    ];
 
-    // Вызываем все проверки отдельно, чтобы показать все ошибки сразу
-    const a = validateName(), b = validateEmail();
-    const c = validatePhone(), e = validateService();
-    const f = validateMessage(), g = validateAgreement();
-
-    if (!(a && b && c && e && f && g)) {
+    if (!results.every(Boolean)) {
         formSuccess.textContent = "";
         return;
     }
 
-    console.log("Заявка принята (без сервера):", data);
-    formSuccess.textContent = "Спасибо, " + data.name.trim() + "! Заявка принята.";
-    contactForm.reset();
-    clearFormState();
-    localStorage.removeItem("draft");
+    // Данные собираем до блокировки кнопки.
+    const data = Object.fromEntries(new FormData(contactForm));
+    console.log("Данные формы:", data);
+
+    sending = true;
+    setState("loading", "Отправляем...");
+
+    try {
+        // Для проверки замените случайное условие на true или false.
+        const result = await sendForm(Math.random() > 0.3);
+        contactForm.reset();
+        clearFormState();
+        localStorage.removeItem("draft");
+        setState("success", result + " Спасибо, " + data.name.trim() + "!");
+    } catch (err) {
+        setState("error", err.message);
+    } finally {
+        sending = false;
+        sendBtn.disabled = false;
+    }
 });
 
 // Задание 14: связь карточек услуг с формой
@@ -1339,14 +1362,3 @@ function sendForm(success = true) {
         }, 2000);
     });
 }
-
-// Проверка задания 12: успех и ошибка (в задании 13 эти строки удаляются)
-sendForm(true)
-    .then(console.log)
-    .catch(err => console.log(err.message))
-    .finally(() => console.log("Завершено (успех)"));
-
-sendForm(false)
-    .then(console.log)
-    .catch(err => console.log(err.message))
-    .finally(() => console.log("Завершено (ошибка)"));
