@@ -1225,3 +1225,9 @@ function orderService(serviceValue) {
 const jsonProjects = JSON.stringify(projects);
 const restored = JSON.parse(jsonProjects);
 console.log(typeof jsonProjects, restored.length);
+
+// 6. SessionStorage: счётчик загрузок страницы в текущей вкладке
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(visits));
+document.querySelector("#visits-count").textContent = visits;
+console.log("Загрузок страницы в этой вкладке:", visits);

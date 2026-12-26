@@ -499,3 +499,10 @@ body.dark .form-success { color: #6fdc9b; }
     .slider { gap: 8px; }
     .slide { padding: 20px 14px; }
 }
+
+/* ==========================================================
+   Лабораторная работа №14
+   ========================================================== */
+
+.site-footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 32px; text-align: center; color: #4a5470; font-size: 14px; }
+body.dark .site-footer { color: #a9b6d3; }
