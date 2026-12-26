@@ -1329,3 +1329,24 @@ const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
 sessionStorage.setItem("visits", String(visits));
 document.querySelector("#visits-count").textContent = visits;
 console.log("Загрузок страницы в этой вкладке:", visits);
+
+// 12. Promise: имитация отправки формы на сервер (2 секунды)
+function sendForm(success = true) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (success) resolve("Заявка принята!");
+            else reject(new Error("Ошибка отправки"));
+        }, 2000);
+    });
+}
+
+// Проверка задания 12: успех и ошибка (в задании 13 эти строки удаляются)
+sendForm(true)
+    .then(console.log)
+    .catch(err => console.log(err.message))
+    .finally(() => console.log("Завершено (успех)"));
+
+sendForm(false)
+    .then(console.log)
+    .catch(err => console.log(err.message))
+    .finally(() => console.log("Завершено (ошибка)"));
