@@ -369,6 +369,9 @@ function prevSlide() {
 document.querySelector(".slider-prev").addEventListener("click", prevSlide);
 document.querySelector(".slider-next").addEventListener("click", nextSlide);
 renderSlide();
+
+// 14 лаба, задание 9: отзывы меняются автоматически каждые 5 секунд.
+setInterval(nextSlide, 5000);
 // Конец 11 лабы
 
 
