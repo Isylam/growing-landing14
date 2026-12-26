@@ -1144,6 +1144,14 @@ phoneInput.addEventListener("input", () => {
 
 messageInput.addEventListener("input", updateMessageCount);
 
+// 14 лаба, задание 5: черновик сообщения.
+messageInput.value = localStorage.getItem("draft") ?? "";
+updateMessageCount();
+
+messageInput.addEventListener("input", () => {
+    localStorage.setItem("draft", messageInput.value);
+});
+
 // Если поле уже подсвечено ошибкой, перепроверяем его во время исправления
 const checks = [
     [nameInput, validateName],
@@ -1194,6 +1202,7 @@ contactForm.addEventListener("submit", (event) => {
     formSuccess.textContent = "Спасибо, " + data.name.trim() + "! Заявка принята.";
     contactForm.reset();
     clearFormState();
+    localStorage.removeItem("draft");
 });
 
 // Задание 14: связь карточек услуг с формой
