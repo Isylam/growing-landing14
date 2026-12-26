@@ -873,7 +873,22 @@ function changeQuery() {
     updateProjects();
 }
 
-searchInput.addEventListener("input", changeQuery);
+// 14 лаба, задание 11: Debounce. Запрос запоминаем сразу, а перерисовку откладываем на 300 мс.
+function debounce(fn, delay = 300) {
+    let timerId;
+    return (...args) => {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => fn(...args), delay);
+    };
+}
+
+const delayedUpdate = debounce(updateProjects, 300);
+
+searchInput.addEventListener("input", () => {
+    query = searchInput.value;
+    limit = 4;
+    delayedUpdate();
+});
 
 clearSearchButton.addEventListener("click", function () {
     searchInput.value = "";
