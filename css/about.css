@@ -512,3 +512,8 @@ body.dark .site-footer { color: #a9b6d3; }
 .favorite-button:hover { background: #fff; }
 .favorite-button:focus-visible { outline: 3px solid #1a5cff; outline-offset: 2px; }
 body.dark .favorite-button { background: rgba(22, 33, 58, .92); color: #ff8a80; }
+
+.favorites-toggle { border: 1px solid #f3b7b1; border-radius: 999px; padding: 10px 18px; background: #fff1f0; color: #b42318; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.favorites-toggle:hover, .favorites-toggle.active { background: #d92d20; border-color: #d92d20; color: #fff; }
+body.dark .favorites-toggle { border-color: #6b2d2d; background: #2a1a1f; color: #ff8a80; }
+body.dark .favorites-toggle:hover, body.dark .favorites-toggle.active { border-color: #ff8a80; background: #a32a22; color: #fff; }

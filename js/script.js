@@ -611,6 +611,23 @@ function toggleFavorite(id) {
     if (sameHeart) sameHeart.focus();
 }
 
+// 14 лаба, задание 8: фильтр «Избранное» и счётчик всех избранных ID.
+let onlyFavorites = false;
+const favoritesToggle = document.querySelector("#favorites-toggle");
+const favoritesCount = document.querySelector("#favorites-count");
+
+function filterFavorites(items) {
+    return onlyFavorites
+        ? items.filter(function (project) {
+            return favorites.includes(project.id);
+        })
+        : items;
+}
+
+function updateFavoritesCount() {
+    favoritesCount.textContent = favorites.length;
+}
+
 // 13 лаба, задания 3–4: поиск по названию, описанию и технологиям.
 function searchProjects(projectsToSearch, searchQuery = "") {
     const text = searchQuery.trim().toLowerCase();
@@ -770,8 +787,10 @@ function updateProjects() {
     let filteredProjects = searchProjects(projects, query);
     filteredProjects = filterProjects(filteredProjects, category);
     filteredProjects = filterByTechnology(filteredProjects, technology);
+    filteredProjects = filterFavorites(filteredProjects);
     filteredProjects = sortProjects(filteredProjects, sortBy);
 
+    updateFavoritesCount();
     renderProjects(filteredProjects, limit);
     updateCounter(filteredProjects.length);
     updateEmptyState(filteredProjects);
@@ -816,6 +835,15 @@ function showMore() {
 }
 
 showMoreButton.addEventListener("click", showMore);
+
+// 14 лаба, задание 8: переключение режима «Избранное».
+favoritesToggle.addEventListener("click", function () {
+    onlyFavorites = !onlyFavorites;
+    limit = 4;
+    favoritesToggle.classList.toggle("active", onlyFavorites);
+    favoritesToggle.setAttribute("aria-pressed", String(onlyFavorites));
+    updateProjects();
+});
 
 // 13 лаба, задания 2 и 5: поле поиска и кнопка очистки.
 const searchInput = document.querySelector("#project-search");
