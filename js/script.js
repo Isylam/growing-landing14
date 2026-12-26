@@ -288,7 +288,7 @@ console.log(document.querySelector("#services-list").children.length);
 const themeBtn = document.querySelector(".theme-toggle");
 console.log(themeBtn);
 
-// 14 лаба, задание 3: тема хранится в LocalStorage.
+// 14 лаба
 function applyTheme(dark) {
     document.body.classList.toggle("dark", dark);
     themeBtn.textContent = dark ? "☀️" : "🌙";
@@ -370,7 +370,7 @@ document.querySelector(".slider-prev").addEventListener("click", prevSlide);
 document.querySelector(".slider-next").addEventListener("click", nextSlide);
 renderSlide();
 
-// 14 лаба, задания 9–10: отзывы меняются каждые 5 секунд, наведение ставит слайдер на паузу.
+// 14 лаба 9–10
 const slider = document.querySelector(".slider");
 let intervalId = null;
 
@@ -518,13 +518,13 @@ const projects = [
 
 console.log("Количество проектов:", projects.length);
 
-// 4 Получаем массив названий с помощью map().
+// 4
 const projectTitles = projects.map(function (project) {
     return project.title;
 });
 console.log("Названия проектов:", projectTitles);
 
-// 5. Ищем существующий и отсутствующий ID с помощью find().
+// 5
 const foundProject = projects.find(function (project) {
     return project.id === 3;
 });
@@ -541,7 +541,7 @@ if (missingProject !== undefined) {
     console.log("Проект с таким ID не найден.");
 }
 
-// 6. Проверяем наличие технологий с помощью some() и includes().
+// 6
 const hasReact = projects.some(function (project) {
     return project.technologies.includes("React");
 });
@@ -551,7 +551,7 @@ const hasVue = projects.some(function (project) {
 console.log("Есть проекты с React:", hasReact);
 console.log("Есть проекты с Vue:", hasVue);
 
-// Получаем элементы страницы, необходимые для работы портфолио.
+
 const projectsList = document.querySelector("#projects-list");
 const categoryButtons = document.querySelectorAll(".category");
 const techSelect = document.querySelector("#tech");
@@ -560,14 +560,14 @@ const countElement = document.querySelector("#count");
 const emptyState = document.querySelector("#empty-state");
 const showMoreButton = document.querySelector("#show-more");
 
-// Общее состояние приложения.
+
 let category = "all";
 let technology = "all";
 let sortBy = "default";
 let limit = 4;
 let query = "";
 
-// 14 лаба, задание 4: сохранение фильтров в LocalStorage.
+// 14 лаба 4
 const allowedCategories = [...categoryButtons].map(function (button) {
     return button.dataset.category;
 });
@@ -578,7 +578,7 @@ const allowedSorts = [...sortSelect.options].map(function (option) {
     return option.value;
 });
 
-// Читает JSON из хранилища; при отсутствии ключа или повреждённых данных возвращает запасное значение.
+
 function readJSON(key, fallback) {
     try {
         const raw = localStorage.getItem(key);
@@ -606,7 +606,7 @@ function restoreFilters() {
     });
 }
 
-// 14 лаба, задание 7: избранное хранится как массив ID проектов.
+// 14 лаба 7
 let favorites = readJSON("favorites", []);
 if (!Array.isArray(favorites)) {
     favorites = [];
@@ -624,12 +624,11 @@ function toggleFavorite(id) {
     localStorage.setItem("favorites", JSON.stringify(favorites));
     updateProjects();
 
-    // После перерисовки возвращаем фокус на то же сердечко (удобно с клавиатуры).
     const sameHeart = projectsList.querySelector('[data-favorite-id="' + id + '"]');
     if (sameHeart) sameHeart.focus();
 }
 
-// 14 лаба, задание 8: фильтр «Избранное» и счётчик всех избранных ID.
+// 14 лаба 8
 let onlyFavorites = false;
 const favoritesToggle = document.querySelector("#favorites-toggle");
 const favoritesCount = document.querySelector("#favorites-count");
@@ -646,7 +645,7 @@ function updateFavoritesCount() {
     favoritesCount.textContent = favorites.length;
 }
 
-// 13 лаба, задания 3–4: поиск по названию, описанию и технологиям.
+// 13 лаба 3–4
 function searchProjects(projectsToSearch, searchQuery = "") {
     const text = searchQuery.trim().toLowerCase();
 
@@ -659,7 +658,7 @@ function searchProjects(projectsToSearch, searchQuery = "") {
     });
 }
 
-// 7. Создаём одну карточку проекта.
+// 7
 function createProjectCard(project) {
     const card = document.createElement("article");
     card.classList.add("project-card");
@@ -726,7 +725,7 @@ function createProjectCard(project) {
     return card;
 }
 
-// 8. Выводим первые limit проектов.
+// 8
 function renderProjects(projectsToRender, limit = 4) {
     projectsList.textContent = "";
 
@@ -737,7 +736,7 @@ function renderProjects(projectsToRender, limit = 4) {
     });
 }
 
-// 9. Фильтрация по категории.
+// 9
 function filterProjects(projectsToFilter, selectedCategory = "all") {
     if (selectedCategory === "all") {
         return projectsToFilter;
@@ -748,7 +747,7 @@ function filterProjects(projectsToFilter, selectedCategory = "all") {
     });
 }
 
-// 10. Фильтрация по технологии.
+// 10
 function filterByTechnology(projectsToFilter, selectedTechnology = "all") {
     if (selectedTechnology === "all") {
         return projectsToFilter;
@@ -759,7 +758,7 @@ function filterByTechnology(projectsToFilter, selectedTechnology = "all") {
     });
 }
 
-// 11. Сортировка копии массива.
+// 11
 function sortProjects(projectsToSort, selectedSort = "default") {
     const sortedProjects = [...projectsToSort];
 
@@ -784,7 +783,7 @@ function sortProjects(projectsToSort, selectedSort = "default") {
     return sortedProjects;
 }
 
-// 12. Обновляем счётчик найденных и отображаемых проектов.
+// 12
 function updateCounter(count) {
     const displayedCount = Math.min(count, limit);
     countElement.textContent =
@@ -792,7 +791,7 @@ function updateCounter(count) {
         " | Отображается: " + displayedCount;
 }
 
-// 14. Показываем Empty State и управляем кнопкой.
+// 14
 function updateEmptyState(filteredProjects) {
     const isEmpty = filteredProjects.length === 0;
 
@@ -800,7 +799,7 @@ function updateEmptyState(filteredProjects) {
     showMoreButton.hidden = limit >= filteredProjects.length;
 }
 
-// 15. Единое обновление портфолио.
+// 15
 function updateProjects() {
     let filteredProjects = searchProjects(projects, query);
     filteredProjects = filterProjects(filteredProjects, category);
@@ -814,7 +813,7 @@ function updateProjects() {
     updateEmptyState(filteredProjects);
 }
 
-// При выборе категории обновляем состояние и интерфейс.
+
 categoryButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         category = button.dataset.category;
@@ -830,7 +829,7 @@ categoryButtons.forEach(function (button) {
     });
 });
 
-// При выборе технологии сбрасываем лимит и обновляем проекты.
+
 techSelect.addEventListener("change", function () {
     technology = techSelect.value;
     limit = 4;
@@ -838,7 +837,7 @@ techSelect.addEventListener("change", function () {
     updateProjects();
 });
 
-// При изменении сортировки сохраняем фильтры, но сбрасываем лимит.
+
 sortSelect.addEventListener("change", function () {
     sortBy = sortSelect.value;
     limit = 4;
@@ -846,7 +845,7 @@ sortSelect.addEventListener("change", function () {
     updateProjects();
 });
 
-// 13. Показываем ещё четыре проекта.
+// 13
 function showMore() {
     limit += 4;
     updateProjects();
@@ -854,7 +853,7 @@ function showMore() {
 
 showMoreButton.addEventListener("click", showMore);
 
-// 14 лаба, задание 8: переключение режима «Избранное».
+// 14 лаба 8
 favoritesToggle.addEventListener("click", function () {
     onlyFavorites = !onlyFavorites;
     limit = 4;
@@ -863,7 +862,7 @@ favoritesToggle.addEventListener("click", function () {
     updateProjects();
 });
 
-// 13 лаба, задания 2 и 5: поле поиска и кнопка очистки.
+// 13 лаба 2 и 5
 const searchInput = document.querySelector("#project-search");
 const clearSearchButton = document.querySelector("#clear-search");
 
@@ -873,7 +872,7 @@ function changeQuery() {
     updateProjects();
 }
 
-// 14 лаба, задание 11: Debounce. Запрос запоминаем сразу, а перерисовку откладываем на 300 мс.
+// 14 лаба 11
 function debounce(fn, delay = 300) {
     let timerId;
     return (...args) => {
@@ -896,10 +895,8 @@ clearSearchButton.addEventListener("click", function () {
     searchInput.focus();
 });
 
-// 14 лаба, задание 4: восстанавливаем сохранённые фильтры.
+// 14 лаба 4
 restoreFilters();
-
-// Начальное отображение после подключения всех обработчиков.
 updateProjects();
 
 // Конец 12 лабы
@@ -1141,7 +1138,7 @@ document.querySelector("#t4-final").textContent = finalText;
 document.querySelector("#t4-status").textContent = projectStatus;
 
 
-// Начало 13 лабы (форма)
+// Начало 13 лабы
 
 const contactForm = document.querySelector("#contact-form");
 const nameInput = document.querySelector("#name");
@@ -1159,7 +1156,7 @@ const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phoneRe = /^\+996\d{9}$/;
 
-// Показывает или убирает ошибку под полем. true — ошибки нет.
+
 function showResult(input, message) {
     const error = document.querySelector("#" + input.id + "-error");
     error.textContent = message;
@@ -1169,43 +1166,40 @@ function showResult(input, message) {
     return message === "";
 }
 
-// Задание 8
+// 8
 function validateName() {
     const value = nameInput.value.trim();
     const valid = value.length >= 2 && value.length <= 50 && nameRe.test(value);
     return showResult(nameInput, valid ? "" : "Введите имя: от 2 до 50 букв");
 }
 
-// Задание 9
+// 9
 function validateEmail() {
     const valid = emailRe.test(emailInput.value.trim());
     return showResult(emailInput, valid ? "" : "Введите корректный email");
 }
 
-// Задание 10
+// 10
 function validatePhone() {
     const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
     const valid = phoneRe.test(phone);
     return showResult(phoneInput, valid ? "" : "Введите номер: +996 и 9 цифр");
 }
 
-// Задание 11: маска телефона
+// 11
 function formatPhone(value) {
     const text = value.trim();
 
-    // Пользователь ещё набирает код +996 вручную
     if (["+", "+9", "+99", "+996"].includes(text)) {
         return text;
     }
 
-    // Другой код страны не переделываем: его отклонит валидация
     if (text.startsWith("+") && !text.startsWith("+996")) {
         return text;
     }
 
     let digits = text.replace(/\D/g, "");
 
-    // Убираем код страны, чтобы он не задвоился
     if (text.startsWith("+996") || (digits.startsWith("996") && digits.length >= 12)) {
         digits = digits.slice(3);
     }
@@ -1218,7 +1212,7 @@ function formatPhone(value) {
     return result;
 }
 
-// Задание 12
+// 12
 function validateService() {
     return showResult(serviceSelect, serviceSelect.value ? "" : "Выберите услугу");
 }
@@ -1237,14 +1231,13 @@ function updateMessageCount() {
     messageCount.textContent = messageInput.value.length;
 }
 
-// Маска должна сработать раньше проверки поля, поэтому подключается первой
 phoneInput.addEventListener("input", () => {
     phoneInput.value = formatPhone(phoneInput.value);
 });
 
 messageInput.addEventListener("input", updateMessageCount);
 
-// 14 лаба, задание 5: черновик сообщения.
+// 14 лаба 5
 messageInput.value = localStorage.getItem("draft") ?? "";
 updateMessageCount();
 
@@ -1252,7 +1245,6 @@ messageInput.addEventListener("input", () => {
     localStorage.setItem("draft", messageInput.value);
 });
 
-// Если поле уже подсвечено ошибкой, перепроверяем его во время исправления
 const checks = [
     [nameInput, validateName],
     [emailInput, validateEmail],
@@ -1271,7 +1263,6 @@ for (const [input, validate] of checks) {
     });
 }
 
-// Убирает подсветку, ошибки и обнуляет счётчик
 function clearFormState() {
     for (const [input] of checks) {
         input.classList.remove("valid", "invalid");
@@ -1281,11 +1272,11 @@ function clearFormState() {
     messageCount.textContent = "0";
 }
 
-// 14 лаба, задание 13: асинхронная отправка формы.
+// 14 лаба 13
 let sending = false;
 const sendBtn = document.querySelector("#send-btn");
 
-// 14 лаба, задание 14: состояния интерфейса loading / success / error.
+// 14 лаба 14
 function setState(type, message = "") {
     formStatus.classList.remove("loading", "success", "error");
     formStatus.classList.add(type);
@@ -1295,7 +1286,6 @@ function setState(type, message = "") {
     sendBtn.disabled = type === "loading";
 }
 
-// Прячет статус, но не во время отправки.
 function hideStatus() {
     if (sending) return;
     formStatus.hidden = true;
@@ -1307,7 +1297,6 @@ contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending) return;
 
-    // Все шесть проверок вызываются отдельно, чтобы все ошибки показались сразу.
     const results = [
         validateName(), validateEmail(), validatePhone(),
         validateService(), validateMessage(), validateAgreement()
@@ -1318,7 +1307,6 @@ contactForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    // Данные собираем до блокировки кнопки.
     const data = Object.fromEntries(new FormData(contactForm));
     console.log("Данные формы:", data);
 
@@ -1326,7 +1314,6 @@ contactForm.addEventListener("submit", async (event) => {
     setState("loading", "Отправляем...");
 
     try {
-        // Для проверки замените случайное условие на true или false.
         const result = await sendForm(Math.random() > 0.3);
         contactForm.reset();
         clearFormState();
@@ -1340,7 +1327,7 @@ contactForm.addEventListener("submit", async (event) => {
     }
 });
 
-// Задание 14: связь карточек услуг с формой
+// 14
 function orderService(serviceValue) {
     serviceSelect.value = serviceValue;
     hideStatus();
@@ -1348,26 +1335,24 @@ function orderService(serviceValue) {
         validateService();
     }
     document.querySelector("#contact-section").scrollIntoView({ behavior: "smooth" });
-    // preventScroll, чтобы фокус не прерывал плавную прокрутку
     nameInput.focus({ preventScroll: true });
 }
-
 // Конец 13 лабы
 
-// Начало 14 лабы
 
-// 1. JSON: массив проектов -> строка -> массив
+// Начало 14 лабы
+// 1
 const jsonProjects = JSON.stringify(projects);
 const restored = JSON.parse(jsonProjects);
 console.log(typeof jsonProjects, restored.length);
 
-// 6. SessionStorage: счётчик загрузок страницы в текущей вкладке
+// 6
 const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
 sessionStorage.setItem("visits", String(visits));
 document.querySelector("#visits-count").textContent = visits;
 console.log("Загрузок страницы в этой вкладке:", visits);
 
-// 12. Promise: имитация отправки формы на сервер (2 секунды)
+// 12
 function sendForm(success = true) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -1376,3 +1361,4 @@ function sendForm(success = true) {
         }, 2000);
     });
 }
+// Конец 14 лабы
