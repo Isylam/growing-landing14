@@ -370,8 +370,23 @@ document.querySelector(".slider-prev").addEventListener("click", prevSlide);
 document.querySelector(".slider-next").addEventListener("click", nextSlide);
 renderSlide();
 
-// 14 лаба, задание 9: отзывы меняются автоматически каждые 5 секунд.
-setInterval(nextSlide, 5000);
+// 14 лаба, задания 9–10: отзывы меняются каждые 5 секунд, наведение ставит слайдер на паузу.
+const slider = document.querySelector(".slider");
+let intervalId = null;
+
+function startSlider() {
+    if (intervalId !== null) return;
+    intervalId = setInterval(nextSlide, 5000);
+}
+
+function stopSlider() {
+    clearInterval(intervalId);
+    intervalId = null;
+}
+
+slider.addEventListener("mouseenter", stopSlider);
+slider.addEventListener("mouseleave", startSlider);
+startSlider();
 // Конец 11 лабы
 
 
