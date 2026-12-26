@@ -549,6 +549,45 @@ let sortBy = "default";
 let limit = 4;
 let query = "";
 
+// 14 лаба, задание 4: сохранение фильтров в LocalStorage.
+const allowedCategories = [...categoryButtons].map(function (button) {
+    return button.dataset.category;
+});
+const allowedTechnologies = [...techSelect.options].map(function (option) {
+    return option.value;
+});
+const allowedSorts = [...sortSelect.options].map(function (option) {
+    return option.value;
+});
+
+// Читает JSON из хранилища; при отсутствии ключа или повреждённых данных возвращает запасное значение.
+function readJSON(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+    } catch (error) {
+        return fallback;
+    }
+}
+
+function saveFilters() {
+    localStorage.setItem("filters", JSON.stringify({ category, technology, sortBy }));
+}
+
+function restoreFilters() {
+    const saved = readJSON("filters", {}) ?? {};
+
+    if (allowedCategories.includes(saved.category)) category = saved.category;
+    if (allowedTechnologies.includes(saved.technology)) technology = saved.technology;
+    if (allowedSorts.includes(saved.sortBy)) sortBy = saved.sortBy;
+
+    techSelect.value = technology;
+    sortSelect.value = sortBy;
+    categoryButtons.forEach(function (button) {
+        button.classList.toggle("active", button.dataset.category === category);
+    });
+}
+
 // 13 лаба, задания 3–4: поиск по названию, описанию и технологиям.
 function searchProjects(projectsToSearch, searchQuery = "") {
     const text = searchQuery.trim().toLowerCase();
@@ -712,6 +751,7 @@ categoryButtons.forEach(function (button) {
         });
 
         button.classList.add("active");
+        saveFilters();
         updateProjects();
     });
 });
@@ -720,6 +760,7 @@ categoryButtons.forEach(function (button) {
 techSelect.addEventListener("change", function () {
     technology = techSelect.value;
     limit = 4;
+    saveFilters();
     updateProjects();
 });
 
@@ -727,6 +768,7 @@ techSelect.addEventListener("change", function () {
 sortSelect.addEventListener("change", function () {
     sortBy = sortSelect.value;
     limit = 4;
+    saveFilters();
     updateProjects();
 });
 
@@ -755,6 +797,9 @@ clearSearchButton.addEventListener("click", function () {
     changeQuery();
     searchInput.focus();
 });
+
+// 14 лаба, задание 4: восстанавливаем сохранённые фильтры.
+restoreFilters();
 
 // Начальное отображение после подключения всех обработчиков.
 updateProjects();
