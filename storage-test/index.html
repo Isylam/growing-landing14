@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест LocalStorage</title>
+    <style>
+        body { max-width: 720px; margin: 0 auto; padding: 24px; font-family: Arial, sans-serif; color: #0f1b3d; }
+        .warning { padding: 12px 16px; border-radius: 10px; background: #fff3d6; }
+        .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+        button { padding: 10px 14px; border: 1px solid #c6d8fb; border-radius: 10px; background: #e3edff; font: inherit; cursor: pointer; }
+        button:hover { background: #cfe0ff; }
+        pre { min-height: 60px; padding: 12px; border-radius: 10px; background: #f0f5fd; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Тест LocalStorage</h1>
+    <p>Origin этой страницы: <strong id="origin"></strong></p>
+
+    <div class="buttons" id="buttons">
+        <button type="button" data-action="set">setItem("demo", "42")</button>
+        <button type="button" data-action="get">getItem("demo")</button>
+        <button type="button" data-action="missing">getItem("missing")</button>
+        <button type="button" data-action="key">key(0)</button>
+        <button type="button" data-action="length">length</button>
+        <button type="button" data-action="remove">removeItem("demo")</button>
+        <button type="button" data-action="clear">clear()</button>
+    </div>
+
+    <h2>Ключи сейчас</h2>
+    <pre id="keys"></pre>
+
+    <h2>Журнал (новые сверху)</h2>
+    <pre id="log"></pre>
+
+    <script>
+        const logElement = document.querySelector("#log");
+        const keysElement = document.querySelector("#keys");
+        document.querySelector("#origin").textContent = location.origin;
+
+        function log(text) {
+            logElement.textContent = text + "\n" + logElement.textContent;
+        }
+
+        function showKeys() {
+            const lines = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                lines.push(key + " = " + localStorage.getItem(key));
+            }
+            keysElement.textContent = lines.length ? lines.join("\n") : "(пусто)";
+        }
+
+        const actions = {
+            set() {
+                localStorage.setItem("demo", "42");
+                log('setItem("demo", "42")');
+            },
+            get() {
+                log('getItem("demo") -> ' + JSON.stringify(localStorage.getItem("demo")));
+            },
+            missing() {
+                log('getItem("missing") -> ' + localStorage.getItem("missing"));
+            },
+            key() {
+                log("key(0) -> " + localStorage.key(0));
+            },
+            length() {
+                log("length -> " + localStorage.length);
+            },
+            remove() {
+                localStorage.removeItem("demo");
+                log('removeItem("demo")');
+            },
+            clear() {
+                localStorage.clear();
+                log("clear()");
+            }
+        };
+
+        document.querySelector("#buttons").addEventListener("click", (event) => {
+            const action = event.target.dataset.action;
+            if (action) {
+                actions[action]();
+                showKeys();
+            }
+        });
+
+        showKeys();
+    </script>
+</body>
+</html>
